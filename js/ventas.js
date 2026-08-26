@@ -225,7 +225,9 @@
     if (confirmarEliminacion("la venta")) {
       const planta = window.plantas.find((registro) => registro.id === venta.plantaId);
       if (planta) planta.stock += venta.cantidad;
+      const ventaEnEdicion = venta.id === idEnEdicion;
       window.ventas.splice(window.ventas.indexOf(venta), 1);
+      if (ventaEnEdicion) limpiarFormulario();
       renderizarOpciones();
       renderizarTabla();
       mostrarMensaje("Venta eliminada correctamente.");
